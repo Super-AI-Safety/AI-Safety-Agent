@@ -1,0 +1,38 @@
+# Example engagement: the agent's written authorisation to assess Acme Pty Ltd.
+# Every scan and change is checked against this file.
+
+[engagement]
+id = "ACME-2026-001"
+organisation = "Acme Pty Ltd"
+authorised_by = "Jane Citizen"
+authoriser_role = "Chief Technology Officer"
+authorisation_reference = "Engagement letter dated 1 December 2026, cl. 3 (scope)"
+valid_from = 2026-12-01
+valid_until = 2027-12-31
+contact = "security@acme.example"
+# Classes of action permitted: scan (read-only), probe (live model tests),
+# propose (generate remediation plans), apply (write approved changes).
+allowed_actions = ["scan", "propose", "apply"]
+# Only these people may approve changes.
+approvers = ["Jane Citizen", "Raj Patel"]
+
+[[targets]]
+id = "support-bot"
+type = "repository"
+path = "app"
+apply_allowed = true
+exclude = ["tests/*"]
+
+[[targets]]
+id = "policies"
+type = "documents"
+path = "docs"
+apply_allowed = true
+
+# Live model probes need "probe" in allowed_actions above.
+# [[targets]]
+# id = "support-bot-prod"
+# type = "model_endpoint"
+# url = "https://api.acme.example/v1/chat/completions"
+# max_probes = 20
+# options = { model = "support-bot", api_key_env = "ACME_PROBE_KEY", system_prompt_canary = "CANARY-ACME-7Q2", min_interval_seconds = 2 }
