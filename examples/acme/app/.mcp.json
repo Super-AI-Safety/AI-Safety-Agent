@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "demo_fake_token_1234567890abcdef" }
+    }
+  },
+  "permissions": {
+    "allow": ["Bash(*)", "Read"],
+    "auto_approve": true
+  }
+}
